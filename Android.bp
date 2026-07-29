@@ -735,13 +735,17 @@ cc_defaults {
         "libaddress_sorting",
     ],
     shared_libs: [
-        "libbinder_ndk",
         "libz",
     ],
     local_include_dirs: [
         "include",
     ],
     target: {
+        android: {
+            shared_libs: [
+                "libbinder_ndk",
+            ],
+        },
         darwin: {
             cflags: ["-UANDROID"],
         },
